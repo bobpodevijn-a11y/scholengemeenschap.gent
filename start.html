@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursuskaarten</title>
+<meta name="apple-mobile-web-app-title" content="Cursuskaarten">
+<meta name="theme-color" content="#1a6685">
+<link rel="apple-touch-icon" href="start-icoon-180.png">
+<link rel="icon" type="image/png" href="start-icoon-180.png">
+<link rel="manifest" href="start.webmanifest">
+<script>
+  /* Link van de web-app */
+  const APP = 'https://script.google.com/a/macros/scholengemeenschap.gent/s/AKfycbxpQC-KMuY3OpRSWZvKuA-DGl3miXJ7A_i-IFmT86IeFg2KeCl8J5deQL3eAeQR46riYQ/exec';
+
+  const vraag = new URLSearchParams(location.search);
+  const klaar = /^https:\/\/script\.google\.com\/.+\/exec$/.test(APP);
+  const cursus = vraag.get('c');
+  const doel = APP + (/^[\w-]{20,}$/.test(cursus || '') ? '?c=' + cursus : '');
+  /* Vanaf het beginscherm (?start=1) gaan we meteen door naar de app */
+  if (klaar && vraag.has('start')) location.replace(doel);
+  else { vraag.set('start', '1'); history.replaceState(null, '', '?' + vraag); }
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #1a6685; color: #fff; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 22rem; padding: 24px; }
+  img { width: 88px; height: 88px; border-radius: 20px; border: 1px solid rgb(255 255 255 / .35); }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 14px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 26px 0 4px; }
+  p { margin: 0; } ol { margin: 0; padding-left: 1.3em; }
+  a { display: block; margin-top: 20px; padding: 14px; border-radius: 12px; background: #fff; color: #12465c; font-weight: 700; text-align: center; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #ffe27a; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="start-icoon-180.png" alt="">
+  <h1>Cursuskaarten</h1>
+  <p id="intro">Leer je cursus met beelden en flashcards.</p>
+  <a id="open">Open de app</a>
+  <h2>Zet de app op je beginscherm</h2>
+  <ol id="stappen"></ol>
+</main>
+<script>
+  const open = document.getElementById('open');
+  if (klaar) open.href = doel;
+  else { open.remove(); document.getElementById('intro').textContent = 'De link naar de app is nog niet ingevuld in start.html.'; }
+  const stappen = /Android/.test(navigator.userAgent)
+    ? ['Open het menu van Chrome (⋮).', 'Kies "Toevoegen aan startscherm".']
+    : ['Open deze pagina in Safari.', 'Tik op de deelknop.', 'Kies "Zet op beginscherm" en tik op "Voeg toe".'];
+  document.getElementById('stappen').append(...stappen.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+</script>
+</body>
+</html>
